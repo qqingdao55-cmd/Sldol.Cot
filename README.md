@@ -1,11 +1,11 @@
-[1.html](https://github.com/user-attachments/files/23878653/1.html)
+[1.html](https://github.com/user-attachments/files/23878783/1.html)
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="stylesheet" href="logo.html/logo.png.jpg">
-<title>SIdol.Contract</title>
+<title>Employment Contract</title>
+<link rel="shortcut icon" href="logo.html/logo.png.jpg" type="image/x-icon">
 
 <style>
     body {
@@ -14,6 +14,7 @@
         background: #000;
         color: #fff;
         font-family: Arial, Helvetica, sans-serif;
+        line-height: 1.6;
     }
 
     .container {
@@ -38,6 +39,19 @@
         font-size: 32px;
         margin-bottom: 20px;
         letter-spacing: 1px;
+    }
+
+    h2 {
+        margin-top: 30px;
+        color: #ccc;
+        border-bottom: 1px solid #444;
+        padding-bottom: 5px;
+    }
+
+    .signature-section {
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 1px solid #444;
     }
 
     .fill-section {
@@ -90,22 +104,20 @@
 
 <div class="container">
 
-    <!-- FIXED LOGO PATH -->
     <img src="logo.html/logo.png.jpg" alt="Company Logo" class="logo">
 
     <h1>Employment Contract</h1>
 
-    <!-- Form -->
+    <!-- Fill fields -->
     <div class="fill-section">
-
         <label><b>Employee (Party B) Name:</b></label><br>
         <input id="empName" type="text" placeholder="Enter employee name"><br><br>
 
         <label><b>Employee Position:</b></label><br>
         <input id="empPosition" type="text" placeholder="Enter employee position"><br><br>
 
-        <label><b>Employee Salary (USD):</b></label><br>
-        <input id="empSalary" type="text" placeholder="Enter salary"><br><br>
+        <label><b>Employee Monthly Salary (USD):</b></label><br>
+        <input id="empSalary" type="text" placeholder="Enter monthly salary"><br><br>
 
         <label><b>Employer Signature Date:</b></label><br>
         <input id="empDateA" type="date"><br><br>
@@ -119,8 +131,8 @@
     <p><b>Employer (Party A):</b> Schroder Quantitative Technology Co., Ltd.</p>
     <p><b>Employee (Party B):</b> <span id="outName">________________________________________</span></p>
 
-    <p><b>Position:</b> <span id="outPosition">________________________________________</span></p>
-    <p><b>Salary:</b> <span id="outSalary">__________________</span></p>
+    <p><b>Position:</b> <span id="outPosition">____________________________________________</span></p>
+    <p><b>Contract Term:</b> From ____ / ____ / ______ to ____ / ____ / ______</p>
 
     <h2>1. Job Responsibilities</h2>
     <ol>
@@ -140,9 +152,43 @@
 
     <h2>3. Compensation</h2>
     <ol>
-        <li>Monthly Salary: USD <span id="outSalary2">_____________</span></li>
+        <li>Monthly Salary: USD <span id="outSalary">___________</span></li>
         <li>Paid monthly to Party B's bank account.</li>
         <li>Bonuses or commissions based on company policy.</li>
+    </ol>
+
+    <h2>4. Conduct and Professional Standards</h2>
+    <ol>
+        <li>Act professionally toward others.</li>
+        <li>Follow company communication rules.</li>
+        <li>Avoid actions harming company reputation.</li>
+        <li>Use only approved promotional materials.</li>
+    </ol>
+
+    <h2>5. Use of Company Resources</h2>
+    <ol>
+        <li>Use provided equipment responsibly.</li>
+        <li>Do not misuse company property.</li>
+        <li>Return all materials at contract end.</li>
+    </ol>
+
+    <h2>6. Contract Termination</h2>
+    <p>Party A may terminate contract if Party B:</p>
+    <ol>
+        <li>Fails or neglects duties.</li>
+        <li>Violates company rules.</li>
+        <li>Engages in misconduct.</li>
+        <li>Other legal reasons apply.</li>
+    </ol>
+
+    <h2>7. Dispute Resolution</h2>
+    <p>Disputes resolved by negotiation or local law.</p>
+
+    <h2>8. Other Provisions</h2>
+    <ol>
+        <li>Effective upon both signatures.</li>
+        <li>Changes require written agreement.</li>
+        <li>Other matters supplemented as needed.</li>
     </ol>
 
     <div class="signature-section">
@@ -153,7 +199,7 @@
         <p>Date: <span id="outDateB">____ / ____ / ______</span></p>
     </div>
 
-    <!-- Results -->
+    <!-- RESULTS BOX -->
     <div id="resultsBox"></div>
     <button id="copyBtn" style="display:none;" onclick="copyResults()">Copy Completed Contract</button>
 
@@ -167,46 +213,48 @@ function fillContract() {
     const dateA = document.getElementById("empDateA").value;
     const dateB = document.getElementById("empDateB").value;
 
-    // Insert into contract
+    // Fill contract lines
     document.getElementById("outName").innerText = name || "________________________________________";
     document.getElementById("outSigName").innerText = name || "______________________________";
-    document.getElementById("outPosition").innerText = position || "________________________________________";
-    document.getElementById("outSalary").innerText = salary || "__________________";
-    document.getElementById("outSalary2").innerText = salary || "_____________";
+    document.getElementById("outPosition").innerText = position || "____________________________________________";
+    document.getElementById("outSalary").innerText = salary || "___________";
+
     document.getElementById("outDateA").innerText = dateA || "____ / ____ / ______";
     document.getElementById("outDateB").innerText = dateB || "____ / ____ / ______";
 
-    // Results box
-    let filledText = 
+    // Build copyable text
+    let filledText =
 `Employment Contract
 
-Employee Name: ${name}
-Position: ${position}
-Salary: USD ${salary}
+Employee Name: ${name || "N/A"}
+Position: ${position || "N/A"}
+Salary: USD ${salary || "N/A"}
 
-Employer Signature Date: ${dateA}
-Employee Signature Date: ${dateB}`;
+Employer Signature Date: ${dateA || "N/A"}
+Employee Signature Date: ${dateB || "N/A"}`;
 
-    document.getElementById("resultsBox").innerText = filledText;
     document.getElementById("resultsBox").style.display = "block";
+    document.getElementById("resultsBox").innerText = filledText;
+
     document.getElementById("copyBtn").style.display = "inline-block";
 
-    // WhatsApp message
+    // WhatsApp Notification
     let message =
-        "Contract Filled:\n" +
-        "Name: " + name + "\n" +
-        "Position: " + position + "\n" +
-        "Salary: USD " + salary + "\n" +
-        "Employer Date: " + dateA + "\n" +
-        "Employee Date: " + dateB;
+        "Contract form filled:\n\n" +
+        "Name: " + (name || "Not entered") + "\n" +
+        "Position: " + (position || "Not entered") + "\n" +
+        "Salary: USD " + (salary || "Not entered") + "\n" +
+        "Employer Date: " + (dateA || "Not entered") + "\n" +
+        "Employee Date: " + (dateB || "Not entered");
 
-    let waURL = "https://wa.me/447518001664?text=" + encodeURIComponent(message);
-    window.open(waURL, "_blank");
+    let url = "https://wa.me/447518001664?text=" + encodeURIComponent(message);
+    window.open(url, "_blank");
 }
 
 function copyResults() {
-    navigator.clipboard.writeText(document.getElementById("resultsBox").innerText);
-    alert("Contract copied!");
+    const text = document.getElementById("resultsBox").innerText;
+    navigator.clipboard.writeText(text);
+    alert("Completed contract copied!");
 }
 </script>
 
